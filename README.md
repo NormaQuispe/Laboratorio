@@ -21,7 +21,7 @@ workflows de forma automática.
 ## Verificación en menos de un minuto
 
 ```bash
-git clone <URL-DEL-REPOSITORIO>
+git clone https://github.com/giscarUnir/ai-devops-quality-lab.git
 cd ai-devops-quality-lab
 npm test
 npm run demo
