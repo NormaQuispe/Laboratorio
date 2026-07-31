@@ -1,0 +1,26 @@
+{
+  "tool": "document-processor-demo",
+  "contract": {
+    "purpose": "Procesar un documento localmente y ofrecer una descarga verificable.",
+    "acceptedInput": "PDF de hasta 75 MB",
+    "expectedOutput": "Documento procesado disponible para descarga",
+    "promises": [
+      "El archivo no se envía a servidores externos",
+      "El botón de proceso solo se habilita cuando existe una entrada válida"
+    ],
+    "limits": ["PDF", "75 MB"]
+  },
+  "measuredEvidence": {
+    "perspectives": ["desktop-light", "desktop-dark", "mobile-light"],
+    "controls": [
+      { "label": "Seleccionar PDF", "role": "input", "visible": true, "disabled": false },
+      { "label": "Procesar", "role": "button", "visible": true, "disabled": true }
+    ],
+    "network": { "unexpectedOutboundRequests": 0 },
+    "console": { "errors": 0 },
+    "contrast": [
+      { "selector": ".primary-action", "ratio": 7.12, "passesAA": true },
+      { "selector": ".status-help", "ratio": 4.81, "passesAA": true }
+    ]
+  }
+}

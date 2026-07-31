@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-07-31T11:02:07.369Z",
+  "disclaimer": "Demo local sin llamada a API, sin clave y sin workflow remoto.",
+  "restrictiveGate": {
+    "passed": true,
+    "failures": []
+  },
+  "audit": {
+    "agent": "suggestive-ux-auditor",
+    "authority": "suggest-only",
+    "findings": [
+      {
+        "id": "ux-status-after-input",
+        "severity": "recommendation",
+        "confidence": "high",
+        "claim": "Mostrar una explicación del estado antes de habilitar Procesar reduce ambigüedad.",
+        "evidence": "El control \"Procesar\" está visible y deshabilitado; no existen errores de consola.",
+        "nextStep": "Convertir la recomendación aceptada en una prueba de regresión."
+      }
+    ],
+    "perspectivesReviewed": [
+      "desktop-light",
+      "desktop-dark",
+      "mobile-light"
+    ]
+  },
+  "explorer": {
+    "agent": "test-explorer",
+    "authority": "propose-tests",
+    "contract": {
+      "purpose": "Procesar un documento localmente y ofrecer una descarga verificable.",
+      "acceptedInput": "PDF de hasta 75 MB",
+      "expectedOutput": "Documento procesado disponible para descarga",
+      "promises": [
+        "El archivo no se envía a servidores externos",
+        "El botón de proceso solo se habilita cuando existe una entrada válida"
+      ],
+      "limits": [
+        "PDF",
+        "75 MB"
+      ]
+    },
+    "proposedCases": [
+      {
+        "category": "promise",
+        "name": "No exfiltra el archivo",
+        "hypothesis": "El flujo no genera solicitudes salientes inesperadas al procesar un archivo.",
+        "verification": "Interceptar solicitudes y exigir cero destinos no permitidos."
+      },
+      {
+        "category": "validation",
+        "name": "El botón refleja el estado de la entrada",
+        "hypothesis": "Procesar permanece deshabilitado hasta recibir una entrada válida.",
+        "verification": "Cargar una fixture inválida y comprobar que el botón continúa deshabilitado."
+      }
+    ]
+  }
+}

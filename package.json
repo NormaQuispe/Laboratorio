@@ -1,0 +1,15 @@
+{
+  "name": "ai-devops-quality-lab",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Laboratorio reproducible de un gate determinista y agentes de IA sugerentes.",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/run-demo.js",
+    "verify": "npm test && npm run demo"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

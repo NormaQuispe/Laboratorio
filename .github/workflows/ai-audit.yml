@@ -1,0 +1,16 @@
+name: AI audit architecture (manual template)
+
+# Esta plantilla no llama a un proveedor. El README explica cómo conectar una API
+# mediante secretos si el propietario decide activar una auditoría real.
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run demo
